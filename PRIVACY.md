@@ -1,0 +1,2 @@
+# Privacy policy
+ScamShield analyzes URLs and visible page text locally in memory. It does not transmit or retain browsing history, page contents or manually submitted messages. It does not read form values or cookies. Only language and notification preferences persist in extension storage. Desktop notifications are subject to operating-system retention. Broad website access is required for automatic scanning. No analytics, accounts, advertising, or external API calls are implemented.
