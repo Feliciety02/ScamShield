@@ -1,1 +1,95 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ScamShield</title><link rel="stylesheet" href="popup.css"></head><body><main><header><img src="icon.png" alt=""><div><h1>ScamShield</h1><span id="tagline">Private browsing protection</span></div></header><section id="current" aria-live="polite" aria-atomic="true">Checking this page…</section><button id="refresh" class="secondary">Check again</button><details class="panel"><summary id="messageTitle">Check a message or link</summary><label for="message" id="messageLabel">Paste a suspicious message or link</label><textarea id="message" maxlength="24000" rows="4"></textarea><button id="check">Check message</button><div id="messageResult" aria-live="polite"></div></details><details class="panel"><summary id="settingsTitle">Settings</summary><label class="setting" for="lang"><span id="languageLabel">Language</span><select id="lang"><option value="en">English</option><option value="fil">Filipino</option></select></label><label class="setting"><span id="notificationLabel">Desktop alerts</span><input type="checkbox" id="notifications"></label><p id="settingsStatus" role="status"></p></details><footer><strong id="privacy">Your data stays on this device.</strong><p id="disclaimer">No detected warning is a guarantee of safety. Keep your browser protection enabled.</p></footer></main><script src="engine.js"></script><script src="popup.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScamShield</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<main class="app">
+  <header class="app-header">
+    <div class="brand">
+      <img class="brand-mark" src="icon.png" alt="" width="26" height="26">
+      <h1 class="brand-name">ScamShield</h1>
+    </div>
+    <div class="header-tools">
+      <span id="protectionPill" class="protection-pill" data-state="on" role="status">
+        <span class="protection-dot" aria-hidden="true"></span>
+        <span id="protectionText">Protection on</span>
+      </span>
+      <button id="settingsIconBtn" class="icon-btn" type="button" aria-label="Settings" aria-expanded="false" aria-controls="settingsPanel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section id="hero" class="hero" data-state="checking" aria-live="polite" aria-atomic="true">
+    <div class="hero-head">
+      <span id="heroIcon" class="hero-icon" aria-hidden="true"></span>
+      <div class="hero-copy">
+        <h2 id="heroTitle">Checking this page…</h2>
+        <p id="heroText">Looking for common scam warning signs.</p>
+      </div>
+    </div>
+    <p id="heroAction" class="hero-action"></p>
+    <p id="heroCoverage" class="hero-coverage" hidden></p>
+    <details id="details" class="details">
+      <summary id="detailsSummary">View details</summary>
+      <div id="findings" class="findings"></div>
+    </details>
+  </section>
+
+  <nav class="actions" aria-label="Actions">
+    <button id="refresh" class="action-row" type="button">
+      <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-.5 3"/><path d="M20 4v7h-7"/></svg></span>
+      <span class="action-label" id="refreshLabel">Scan again</span>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+    <button id="messageToggle" class="action-row" type="button" aria-expanded="false" aria-controls="messagePanel">
+      <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.2L4 21l1.8-5.4A8 8 0 1 1 21 12z"/></svg></span>
+      <span class="action-label" id="messageTitle">Check a message or link</span>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+    <button id="settingsToggle" class="action-row" type="button" aria-expanded="false" aria-controls="settingsPanel">
+      <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10"/><path d="M18 7h2"/><path d="M4 17h2"/><path d="M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span>
+      <span class="action-label" id="settingsTitle">Settings</span>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </nav>
+
+  <section id="messagePanel" class="panel" hidden>
+    <label for="message" id="messageLabel">Paste a suspicious message or link</label>
+    <textarea id="message" maxlength="24000" rows="3"></textarea>
+    <button id="check" class="primary-btn" type="button"><span id="checkLabel">Check message</span></button>
+    <div id="messageResult" class="mini-result" aria-live="polite"></div>
+  </section>
+
+  <section id="settingsPanel" class="panel" hidden>
+    <div class="setting-row">
+      <label for="protection" id="protectionLabel">Automatic protection</label>
+      <input type="checkbox" id="protection">
+    </div>
+    <div class="setting-row">
+      <label for="notifications" id="notificationLabel">Desktop alerts</label>
+      <input type="checkbox" id="notifications">
+    </div>
+    <div class="setting-row">
+      <label for="lang" id="languageLabel">Language</label>
+      <select id="lang">
+        <option value="en">English</option>
+        <option value="fil">Filipino</option>
+      </select>
+    </div>
+    <p id="settingsStatus" class="settings-status" role="status"></p>
+  </section>
+
+  <footer class="app-footer">
+    <p id="privacy" class="privacy">Your data stays on this device.</p>
+    <p id="disclaimer" class="disclaimer">No warning is a guarantee of safety. Keep browser protection enabled.</p>
+  </footer>
+</main>
+<script src="engine.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
