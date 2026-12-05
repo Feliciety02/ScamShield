@@ -1,126 +1,18 @@
-TAP version 13
-# Subtest: official subdomain
-ok 1 - official subdomain
-  ---
-  duration_ms: 1.586162
-  type: 'test'
-  ...
-# Subtest: suffix impersonation
-ok 2 - suffix impersonation
-  ---
-  duration_ms: 1.912804
-  type: 'test'
-  ...
-# Subtest: HTTP password
-ok 3 - HTTP password
-  ---
-  duration_ms: 0.648487
-  type: 'test'
-  ...
-# Subtest: userinfo
-ok 4 - userinfo
-  ---
-  duration_ms: 0.363799
-  type: 'test'
-  ...
-# Subtest: unsupported URL
-ok 5 - unsupported URL
-  ---
-  duration_ms: 0.120211
-  type: 'test'
-  ...
-# Subtest: message pressure
-ok 6 - message pressure
-  ---
-  duration_ms: 0.341705
-  type: 'test'
-  ...
-# Subtest: Filipino message
-ok 7 - Filipino message
-  ---
-  duration_ms: 0.254234
-  type: 'test'
-  ...
-# Subtest: cross origin
-ok 8 - cross origin
-  ---
-  duration_ms: 0.16577
-  type: 'test'
-  ...
-# Subtest: numeric host
-ok 9 - numeric host
-  ---
-  duration_ms: 0.569268
-  type: 'test'
-  ...
-# Subtest: punycode
-ok 10 - punycode
-  ---
-  duration_ms: 0.792705
-  type: 'test'
-  ...
-# Subtest: ordinary content
-ok 11 - ordinary content
-  ---
-  duration_ms: 0.154162
-  type: 'test'
-  ...
-# Subtest: duplicate signals
-ok 12 - duplicate signals
-  ---
-  duration_ms: 0.383469
-  type: 'test'
-  ...
-# Subtest: international impersonation
-ok 13 - international impersonation
-  ---
-  duration_ms: 0.117837
-  type: 'test'
-  ...
-# Subtest: international official domain
-ok 14 - international official domain
-  ---
-  duration_ms: 0.084227
-  type: 'test'
-  ...
-# Subtest: official suffix boundary
-ok 15 - official suffix boundary
-  ---
-  duration_ms: 0.234654
-  type: 'test'
-  ...
-# Subtest: ordinary unrelated domain
-ok 16 - ordinary unrelated domain
-  ---
-  duration_ms: 1.264486
-  type: 'test'
-  ...
-# Subtest: international message
-ok 17 - international message
-  ---
-  duration_ms: 0.085989
-  type: 'test'
-  ...
-# Subtest: hosted user content is not globally exempt
-ok 18 - hosted user content is not globally exempt
-  ---
-  duration_ms: 0.082745
-  type: 'test'
-  ...
-# Subtest: international script alone does not imply high risk
-ok 19 - international script alone does not imply high risk
-  ---
-  duration_ms: 0.162415
-  type: 'test'
-  ...
-1..19
-# tests 19
-# suites 0
-# pass 19
-# fail 0
-# cancelled 0
-# skipped 0
-# todo 0
-# duration_ms 62.80357
+ScamShield verification — 2026-12-05
 
-All extension JavaScript files passed node --check. Browser integration and accessibility testing not performed.
+node --test tests/*.cjs
+26 tests passed, 0 failed. Includes URL-only fallback, stale URL rejection,
+invalid content response, detection rules and message checks.
+
+node scripts/browser-smoke.cjs
+Passed in Microsoft Edge with the unpacked extension on a local synthetic page.
+Checked caution warning, dismissal, high-risk escalation reopening the warning,
+high and caution popup states, details, message check, settings icon and saved
+alert preference, Filipino text, protection pause, dark mode, an accessible
+action name and no horizontal overflow at 320px.
+
+node --check was run on engine.js, background.js, content.js, popup.js and
+scripts/browser-smoke.cjs. All syntax checks passed.
+
+The popup was also rendered and visually inspected in headless Edge at 400x650.
+Desktop notifications and independent WCAG conformance were not tested.
