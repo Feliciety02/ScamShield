@@ -1,12 +1,13 @@
 {
   "manifest_version": 3,
   "name": "ScamShield",
-  "version": "0.3.0",
-  "description": "Privacy-first, on-device phishing and scam detection with explainable browser warnings.",
+  "version": "0.4.0",
+  "description": "Privacy-first, on-device phishing and scam detection with calm, explainable browser warnings.",
   "permissions": [
     "webNavigation",
     "notifications",
-    "storage"
+    "storage",
+    "scripting"
   ],
   "host_permissions": [
     "http://*/*",
