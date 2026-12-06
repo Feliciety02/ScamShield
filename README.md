@@ -1,6 +1,7 @@
 # ScamShield 0.4.0
 An experimental, privacy-first Chrome Manifest V3 extension. No server, dependencies, telemetry, remote reputation lookup, browsing history or account required.
 
+
 ## Global coverage
 The extension works on supported HTTP(S) pages regardless of country. The bundled brand references cover selected international and Philippine services; they are incomplete and not a definitive allowlist. URL and form checks are language-independent; message rules and interface support English and Filipino only. No geolocation is used.
 
